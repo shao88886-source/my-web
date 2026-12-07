@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>邵楚存作品集 · 电商视觉设计师</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Inter:wght@300;400;500;600&family=Noto+Sans+SC:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <!-- Fixed Global Navigation -->
+  <nav class="global-nav" aria-label="作品集导航">
+    <button type="button" class="liquid-pill" id="navBrandBtn">
+      <span class="liquid-pill__dot"></span>
+      <span>邵楚存作品集</span>
+    </button>
+    <div class="nav-links" id="navLinks">
+      <button type="button" class="nav-link is-active" data-target="secHero">01 首屏</button>
+      <button type="button" class="nav-link" data-target="secGallery">02 精选长廊</button>
+      <button type="button" class="nav-link" data-target="secPackaging">03 包装视觉</button>
+      <button type="button" class="nav-link" data-target="secAbout">04 关于联系</button>
+    </div>
+  </nav>
+
+  <!-- Right-Edge Scroll Dots -->
+  <div class="side-dots" id="sideDots" aria-label="页面进度">
+    <button type="button" class="side-dot is-active" data-target="secHero" aria-label="第一页"></button>
+    <button type="button" class="side-dot" data-target="secGallery" aria-label="第二页"></button>
+    <button type="button" class="side-dot" data-target="secPackaging" aria-label="第三页"></button>
+    <button type="button" class="side-dot" data-target="secAbout" aria-label="第四页"></button>
+  </div>
+
+  <!-- SECTION 1: HERO FOLDER -->
+  <section class="sec-hero" id="secHero" data-theme="light">
+    <div class="studio-grid" aria-hidden="true"></div>
+    <div class="hero-stage">
+      <div class="balloon-backdrop" aria-hidden="true">
+        <svg class="balloon-svg" viewBox="0 0 1120 340" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="balloonFill" x1="0%" y1="0%" x2="15%" y2="100%">
+              <stop offset="0%" stop-color="#f7fbff"/>
+              <stop offset="50%" stop-color="#dfecfb"/>
+              <stop offset="100%" stop-color="#c3daf5"/>
+            </linearGradient>
+          </defs>
+          <text x="560" y="212" text-anchor="middle" font-family="'Fredoka', sans-serif" font-weight="700" font-size="132" letter-spacing="8" fill="url(#balloonFill)" stroke="#eef5fd" stroke-width="3">SHAO CHU CUN</text>
+        </svg>
+      </div>
+      <div class="hero-intro reveal">
+        <p class="hero-intro__eyebrow">VISUAL · PRODUCT · SPATIAL DESIGN</p>
+        <h1 class="hero-intro__title">电商视觉设计师｜擅长产品拍摄、视频剪辑、图片精修、场景合成</h1>
+      </div>
+      <div class="folder-scene reveal" id="folderScene">
+        <div class="folder-floor-shadow"></div>
+        <div class="folder-back"><div class="folder-tab"></div></div>
+        <div class="cards-stack" id="heroCardsStack"></div>
+        <div class="folder-front">
+          <div class="folder-front__top">
+            <span class="folder-front__chip">SELECTED ARCHIVE</span>
+            <span class="folder-front__count">08 WORKS</span>
+          </div>
+          <div class="folder-front__bottom">
+            <div>
+              <div class="folder-front__label">邵楚存作品集</div>
+              <div class="folder-front__sub">悬浮展开 · 点击查看详情</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-bottom">
+      <span>鼠标悬浮文件夹扇形展开 · 向下滚动浏览完整作品集</span>
+      <button type="button" class="toggle-btn" id="pinToggleBtn">固定展开</button>
+    </div>
+  </section>
+
+  <!-- SECTION 2: 3D GRADIENT SLIDER (13x5) -->
+  <section class="sec-gallery" id="secGallery" data-theme="dark">
+    <canvas id="gradientCanvas" aria-hidden="true"></canvas>
+    <div class="carousel-viewport reveal" id="carouselViewport">
+      <div class="carousel-track" id="carouselTrack"></div>
+    </div>
+    <div class="gallery-hud reveal">
+      <div>
+        <div class="caption-index" id="captionIndex">01 / 13</div>
+        <h2 class="caption-title" id="captionTitle">安全带插扣</h2>
+        <p class="caption-sub" id="captionSub">实拍合成 · 车载内饰与包装联动</p>
+      </div>
+      <div class="controls-group">
+        <span class="hint-pill">指针悬停卡片可用滚轮切换 · 点击卡片展开 5 图详情</span>
+        <button type="button" class="nav-btn" id="p2PrevBtn" aria-label="上一张">&#8249;</button>
+        <button type="button" class="nav-btn" id="p2NextBtn" aria-label="下一张">&#8250;</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: FROSTED GLASS PACKAGING (10 Pure Visual Cards) -->
+  <section class="sec-packaging" id="secPackaging" data-theme="dark">
+    <div class="pkg-stage reveal" id="pkgStage"></div>
+    <div class="pkg-hud">
+      <span class="pkg-hud__text">03 · 包装盒纯视觉毛玻璃叠层（指针悬停卡片可用滚轮切换）</span>
+      <div class="pkg-hud__btns">
+        <button type="button" class="nav-btn" id="p3PrevBtn" aria-label="上一张">&#8249;</button>
+        <button type="button" class="nav-btn" id="p3NextBtn" aria-label="下一张">&#8250;</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: ABOUT & CONTACT -->
+  <section class="sec-about" id="secAbout" data-theme="light">
+    <div class="about-stage">
+      <article class="glass-hero-card reveal">
+        <div class="glass-hero-card__content">
+          <span class="eyebrow-tag">ABOUT &amp; CAPABILITIES</span>
+          <h2 class="about-headline">电商视觉创作者</h2>
+          <p class="about-subline">集拍摄｜剪辑｜精修｜场景合成｜海报｜包装设计于一体</p>
+          <p class="about-manifesto">
+            不只为好看而设计，用画面讲好产品故事，以视觉助力商品表达，追求质感、干净、有效的电商视觉表达。
+          </p>
+        </div>
+        <div class="wechat-qr-box" id="wechatQrBox" aria-label="微信扫码加好友">
+          <div class="wechat-qr-box__img">
+            <img src="./assets/images/wechat-qr.jpg" alt="微信扫码加好友" style="width:100%;height:100%;object-fit:contain;display:block;" />
+          </div>
+          <span class="wechat-qr-box__label">微信扫码加好友</span>
+        </div>
+      </article>
+      <div class="skills-grid reveal">
+        <div class="skill-tile"><span class="skill-tile__num">01</span><div class="skill-tile__name">拍摄</div><div class="skill-tile__desc">棚拍布光与实景产品摄影</div></div>
+        <div class="skill-tile"><span class="skill-tile__num">02</span><div class="skill-tile__name">剪辑</div><div class="skill-tile__desc">主图视频与节奏叙事剪辑</div></div>
+        <div class="skill-tile"><span class="skill-tile__num">03</span><div class="skill-tile__name">精修</div><div class="skill-tile__desc">材质质感还原与光影塑形</div></div>
+        <div class="skill-tile"><span class="skill-tile__num">04</span><div class="skill-tile__name">场景合成</div><div class="skill-tile__desc">透视光影融合与氛围营造</div></div>
+        <div class="skill-tile"><span class="skill-tile__num">05</span><div class="skill-tile__name">海报</div><div class="skill-tile__desc">核心卖点提炼与版式视觉</div></div>
+        <div class="skill-tile"><span class="skill-tile__num">06</span><div class="skill-tile__name">包装设计</div><div class="skill-tile__desc">礼盒结构与品牌视觉落地</div></div>
+      </div>
+      <div class="contact-dock reveal">
+        <div class="contact-person">
+          <div class="contact-avatar">邵</div>
+          <div>
+            <div style="font-size:11.5px;color:#8f95a3;">联系人</div>
+            <div style="font-size:16px;font-weight:600;">邵楚存</div>
+          </div>
+        </div>
+        <div class="contact-actions">
+          <button type="button" class="copy-pill" data-copy="17665661721" data-label="联系方式">联系方式 17665661721</button>
+          <button type="button" class="copy-pill" data-copy="1275040292@qq.com" data-label="邮箱">邮箱 1275040292@qq.com</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Continuous FLIP Morph Detail Layer (for Section 2) -->
+  <div class="detail-backdrop" id="detailBackdrop"></div>
+  <div class="morph-shell" id="morphShell" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+    <img class="morph-cover" id="morphCover" src="" alt="" />
+    <div class="detail-inner">
+      <div class="detail-header">
+        <div>
+          <div class="detail-badge" id="detailBadge"></div>
+          <h2 class="detail-title" id="detailTitle"></h2>
+          <p class="detail-sub" id="detailSub"></p>
+        </div>
+        <button type="button" class="close-btn" id="closeDetailBtn">关闭详情</button>
+      </div>
+      <div class="detail-gallery" id="detailGallery"></div>
+    </div>
+  </div>
+
+  <!-- Simple Preview Modal (for Section 1 & 3) -->
+  <div class="simple-modal" id="simpleModal" role="dialog" aria-modal="true">
+    <div class="simple-modal__card">
+      <div class="simple-modal__img"><img id="simpleModalImg" src="" alt="" /></div>
+      <div class="simple-modal__foot">
+        <div>
+          <div id="simpleModalTitle" style="font-size:16px;font-weight:500;"></div>
+          <div id="simpleModalSub" style="font-size:12px;opacity:0.7;margin-top:2px;"></div>
+        </div>
+        <button type="button" class="close-btn" id="closeSimpleBtn">关闭</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./js/data.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>
